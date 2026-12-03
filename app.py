@@ -18112,6 +18112,8 @@ DASHBOARD_TEMPLATE = '''<!DOCTYPE html>
   .chart-panel.lens-new { border-top: 3px solid #16a34a; }
   .chart-panel.lens-abc { border-top: 3px solid #7c3aed; }
   .np-spark { display: block; margin-top: 4px; }
+  .kpi-tile.kpi-stale .kpi-v { opacity: .45; }   /* 직전 값 — 최신 계산 중 (2026-12-03) */
+  .kpi-tile.kpi-stale .kpi-s { color: #6366f1; }
   /* 신제품·재개 상세 모달 */
   .npd-kpis { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin: 4px 0 12px; }
   .npd-kpis div { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; font-size: 11px; color: var(--text-3); }
@@ -18124,6 +18126,9 @@ DASHBOARD_TEMPLATE = '''<!DOCTYPE html>
   .npd-tbl td { text-align: right; padding: 5px 8px; border-bottom: 1px dashed rgba(15,23,42,0.07); }
   .npd-tbl th:first-child, .npd-tbl td:first-child { text-align: left; }
   .npd-tbl tr.part td { color: var(--text-3); }
+  .dorm-mtbl .du-inline { display: none; margin-top: 3px; font-size: 10.5px; color: var(--text-2); }
+  .dorm-mtbl .du-inline summary { cursor: pointer; color: #4f46e5; font-weight: 600; }
+  @media (max-width: 1100px) { .dorm-mtbl .du-col { display: none; } .dorm-mtbl .du-inline { display: block; } }   /* 좁은 화면: 쓰는 완제품 칸 접기 (2026-12-03) */
   .npd-sec { font-size: 12px; font-weight: 800; color: var(--text); margin: 4px 0 6px; }
   @media (max-width: 768px) { .npd-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } .npd-chart-wrap { height: 220px; } .npd-tbl { font-size: 10.5px; } }
   .np-kind { display: inline-block; font-size: 10px; font-weight: 700; padding: 0 5px; border-radius: 4px; margin-right: 4px; vertical-align: 1px; }
@@ -18754,7 +18759,16 @@ DASHBOARD_TEMPLATE = '''<!DOCTYPE html>
     .po-inline-extra > span:empty { display: none; }
     .po-inline-extra .po-inline-dest { max-width: 100%; }
   }
-  .nav-links .nav-menu-btn { display: none; }   /* .nav-refresh-btn의 display보다 우선 (모바일에서만 !important로 보임) */
+  .nav-links .nav-menu-btn { display: none; }
+  /* 새로고침 묶음 (2026-12-03 사용자 "UI 보완 전부" — 머리 버튼 줄이 빽빽) */
+  .nav-more { position: relative; display: inline-flex; }
+  .nav-more-panel { display: none; position: absolute; top: calc(100% + 6px); right: 0; z-index: 80; min-width: 210px; padding: 8px;
+                    flex-direction: column; gap: 6px; background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; box-shadow: 0 10px 30px rgba(15,23,42,.22); }
+  .nav-more.open .nav-more-panel { display: flex; }
+  .nav-more-panel > .nav-refresh-btn { width: 100%; justify-content: flex-start; }
+  .nav-links .nav-more-panel > a { color: #475569; padding: 7px 12px; }
+  .nav-links .nav-more-panel > a:hover { background: #f1f5f9; color: #1e293b; }
+  .nav-more-btn.busy { background: #fef3c7 !important; color: #92400e !important; border-color: #fcd34d !important; }   /* .nav-refresh-btn의 display보다 우선 (모바일에서만 !important로 보임) */
   .po-inline-row + .po-inline-row { border-top: 1px dashed rgba(15,23,42,0.06); }
   .po-inline-row:hover { background: var(--surface-2); }
   .po-inline-code { font-weight: 700; color: #059669; font-size: 11px; letter-spacing: -0.01em; word-break: keep-all; overflow-wrap: anywhere; }
@@ -19503,6 +19517,7 @@ DASHBOARD_TEMPLATE = '''<!DOCTYPE html>
   .nt-link:hover { background: #c7d2fe; }
   .nt-text { font-size: 14.5px; color: var(--text-2); line-height: 1.65; margin-top: 8px; }
   .nt-foot { padding: 14px 28px 18px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; border-top: 1px solid var(--border); background: var(--surface-2); }
+  .nt-btn2 { padding: 9px 16px; font-size: 13.5px; font-weight: 700; border-radius: 9px; background: #fff; cursor: pointer; border: 1px solid #94a3b8; color: #475569; }
   .nt-btn { padding: 9px 16px; font-size: 13.5px; font-weight: 700; border-radius: 9px; background: #fff; cursor: pointer; border: 1px solid; }
   .nt-msg { font-size: 13px; color: #059669; font-weight: 600; }
   @media (max-width: 760px) {
@@ -19608,6 +19623,9 @@ DASHBOARD_TEMPLATE = '''<!DOCTYPE html>
     header:not(.nav-open) .nav-links > :not(#notify-btn):not(.nav-menu-btn) { display: none !important; }
     header.nav-open .nav-links { flex-basis: 100%; justify-content: flex-start; flex-wrap: wrap; padding-top: 4px; }
     header.nav-open .nav-menu-btn { order: -1; }
+    .nav-more, .nav-more-panel { display: contents !important; }   /* 모바일 ☰ 메뉴에선 묶지 않고 그대로 */
+    .nav-links .nav-more-btn { display: none !important; }
+    .nav-links .nav-more-panel > a { color: inherit; padding: 6px 10px; }
 
     /* ───── Layout ───── */
     .wrap { padding: 14px 12px 80px; gap: 14px; }
@@ -19738,6 +19756,10 @@ DASHBOARD_TEMPLATE = '''<!DOCTYPE html>
     <div class="subtitle">완제품/외주제품 BOM · 단가 · 외주처별 재고 조회</div>
   </div>
   <nav class="nav-links">
+    <div class="nav-more" id="nav-more">
+    <button type="button" class="nav-refresh-btn nav-more-btn" onclick="toggleNavMore(event)" title="Monday·아마란스 재수집 · 메모리 리로드 · 채팅내역"
+            style="background:#f1f5f9;color:#475569;border-color:#cbd5e1"><span id="nav-more-label">⟳ 새로고침 ▾</span></button>
+    <div class="nav-more-panel">
     {% if not public_mode %}
     <button id="refresh-monday-btn" class="nav-refresh-btn" onclick="triggerMondayRefresh()" title="Monday 4개 보드 재수집 (3~5분)">
       <span id="refresh-icon">↻</span>
@@ -19752,6 +19774,9 @@ DASHBOARD_TEMPLATE = '''<!DOCTYPE html>
       <span style="font-weight:700">⟳</span>
       <span id="reload-dfs-label">메모리 리로드</span>
     </button>
+    <a href="#" onclick="openHistory();return false;">채팅내역</a>
+    </div>
+    </div>
     <button id="data-health-btn" class="nav-refresh-btn" onclick="openDataHealth()"
             title="데이터 건강검진" style="display:none"></button>
     <button id="notify-btn" class="nav-refresh-btn" onclick="openNotify()" title="알림 센터"
@@ -19767,7 +19792,6 @@ DASHBOARD_TEMPLATE = '''<!DOCTYPE html>
     <a href="/report/monthly" target="_blank" title="전월 월간 리포트 (인쇄→PDF)">📊 월간 리포트</a>
     <a href="#" onclick="openVendorLinks();return false;" title="더고은·정성·데이웰즈 담당자 입력 링크 · 입력 현황 · 마감 생성">📝 외주재고 입력</a>
     <a href="#" onclick="openStockCompare();return false;" title="외주처 재고 파일 vs 아마란스 재고 차이 (원재료·부재료)">⚖️ 재고 비교</a>
-    <a href="#" onclick="openHistory();return false;">채팅내역</a>
     <!-- 관리자 메뉴 제거(2026-09-02): 미사용. 라우트 /admin은 유지 -->
     <!-- 업로드 메뉴 제거(2026-09-02): 재고·자사재고·단가 전부 OneDrive/공유링크 자동 반영. /upload 라우트는 비상용으로 유지 -->
     <!-- 외주처별 재고 화면 링크 — 예전엔 호스트(localhost)에서만 보임 → 2026-11-19 사용자 "HOST 자료 GCP에서도" GCP에서도 보임 -->
@@ -20631,6 +20655,7 @@ DASHBOARD_TEMPLATE = '''<!DOCTYPE html>
       <button class="nt-btn" onclick="notifyRunNow()" style="border-color:#475569;color:#475569">🔄 지금 점검</button>
       <button class="nt-btn" onclick="notifyRunNow(true)" style="border-color:#0369a1;color:#0369a1">☀️ 요약 보내기</button>
       <button class="nt-btn" onclick="notifyTest()" style="border-color:#059669;color:#059669">📨 채널 테스트</button>
+      <button class="nt-btn2" onclick="notifyReadAll()" title="NEW 표시를 모두 지움">✓ 모두 읽음</button>
       <span id="notify-msg" class="nt-msg"></span>
     </div>
   </div>
@@ -22891,7 +22916,7 @@ DASHBOARD_TEMPLATE = '''<!DOCTYPE html>
         .map(p => p[1] + ' ' + (p[0] === 'sole' ? '<b style="color:#b91c1c">' + won(sum('sole')) + '원</b>' : won(sum(p[0])) + '원'));
       h += '<div class="npd-sec">BOM 자재 (원료·부재료) ' + all.length + '종 — 재고와 금액'
         + ' <span style="font-weight:500;font-size:11px;color:var(--text-3)">' + parts.join(' · ') + '</span></div>'
-        + '<table class="npd-tbl"><thead><tr><th>자재</th><th>구분</th><th title="완제품 1개에 드는 양 (BOM)" style="white-space:nowrap">1개당</th><th>재고</th><th>금액</th><th style="text-align:left">이 자재를 쓰는 완제품</th></tr></thead><tbody>'
+        + '<table class="npd-tbl dorm-mtbl"><thead><tr><th>자재</th><th>구분</th><th title="완제품 1개에 드는 양 (BOM)" style="white-space:nowrap">1개당</th><th>재고</th><th>금액</th><th class="du-col" style="text-align:left">이 자재를 쓰는 완제품</th></tr></thead><tbody>'
         + all.map(m => {
           const k = KIND[m.kind] || KIND.shared, us = m.users || [];
           // 공용 자재는 쓰는 제품이 수십 개라 이 품번 + 판매 중 3개만, 나머지는 개수로
@@ -22901,10 +22926,11 @@ DASHBOARD_TEMPLATE = '''<!DOCTYPE html>
           const nAct = us.filter(u => u.status === 'active').length;
           const uh = show.map(chip).join(' ') + (rest > 0 ? '<span style="white-space:nowrap;color:var(--text-3)">외 ' + rest + '개' + (m.kind === 'shared' && nAct ? ' (판매 중 ' + nAct + '개)' : '') + '</span>' : '');
           const split = m.os > 0 ? '<div style="font-size:10px;color:var(--text-3)">' + (m.jasa > 0 ? '자사 ' + fmtInt(m.jasa) + ' · ' : '') + '외주처 ' + fmtInt(m.os) + '</div>' : '';
-          return '<tr' + (m.qty <= 0 ? ' class="part"' : '') + '><td style="min-width:150px">' + escapeHtml(m.code) + ' ' + escapeHtml((m.name || '').slice(0, 26)) + '</td>'
+          return '<tr' + (m.qty <= 0 ? ' class="part"' : '') + '><td style="min-width:150px">' + escapeHtml(m.code) + ' ' + escapeHtml((m.name || '').slice(0, 26))
+            + (us.length ? '<details class="du-inline"><summary>쓰는 완제품 ' + us.length + '개</summary>' + uh + '</details>' : '') + '</td>'
             + '<td><span style="' + k[1] + ';padding:1px 6px;border-radius:4px;font-size:10.5px;font-weight:700;white-space:nowrap" title="' + k[2] + '">' + k[0] + '</span></td>'
             + '<td style="white-space:nowrap">' + perTxt(m) + '</td><td style="white-space:nowrap">' + (m.qty <= 0 ? '0' : fmtInt(m.qty)) + split + '</td>'
-            + '<td style="white-space:nowrap">' + (m.value ? won(m.value) + '원' : (m.qty > 0 ? '<span title="단가 없음">금액 미상</span>' : '-')) + '</td><td style="text-align:left">' + uh + '</td></tr>';
+            + '<td style="white-space:nowrap">' + (m.value ? won(m.value) + '원' : (m.qty > 0 ? '<span title="단가 없음">금액 미상</span>' : '-')) + '</td><td class="du-col" style="text-align:left">' + uh + '</td></tr>';
         }).join('') + '</tbody></table>'
         + '<div class="npd-note">전용 = 이 품번(또는 함께 판매가 멈춘 품번)에만 쓰는 자재 → 추가 발주 멈추고 처리 검토 · 공용 가능 = 판매자료에 없는 다른 완제품(홀세일·B2B 등)도 씀 → 쓰는 곳 확인 · '
         + '공용 = 판매 중인 다른 제품도 써서 계속 소진됨 · 재고 = 자사 + 외주처 · 금액 = 재고 × 단가</div>';
@@ -25036,10 +25062,15 @@ DASHBOARD_TEMPLATE = '''<!DOCTYPE html>
     try {
       const d = await (await fetch('/api/notifications')).json();
       const seen = _notifySeen();
-      const unread = (d.items || []).filter(x => x.id > seen && x.kind !== 'test').length;
+      // 배지 = 오늘 온 안 읽은 알림만 (2026-12-03: 지난 알림까지 50개씩 쌓여 새 알림이 안 보였음). 전체 안 읽음은 툴팁에
+      const today = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+      const un = (d.items || []).filter(x => x.id > seen && x.kind !== 'test');
+      const unread = un.filter(x => String(x.ts || '').slice(0, 10) === today).length;
       const b = document.getElementById('notify-badge');
       b.textContent = unread > 99 ? '99+' : unread;
       b.style.display = unread ? 'block' : 'none';
+      const btn = document.getElementById('notify-btn');
+      if (btn) btn.title = '알림 센터' + (un.length ? ' — 오늘 새 알림 ' + unread + '건 · 안 읽은 알림 전체 ' + un.length + '건' : '');
     } catch (e) {}
   }
   // 알림 종류별 이름 (필터 칩·카드 꼬리표)
@@ -25069,6 +25100,10 @@ DASHBOARD_TEMPLATE = '''<!DOCTYPE html>
     } catch (e) {
       body.innerHTML = '<div class="search-empty" style="color:#ef4444">오류: ' + escapeHtml(e.message) + '</div>';
     }
+  }
+  function notifyReadAll() {
+    if (_ntItems.length) { _ntSeen = Math.max(..._ntItems.map(x => x.id)); try { localStorage.setItem('notifySeenId', String(_ntSeen)); } catch (e) {} }
+    renderNotify(); loadNotifyBadge();
   }
   function setNotifyKind(k) { _ntKind = k; renderNotify(); document.getElementById('notify-body').scrollTop = 0; }
   // ── 알림 항목 클릭 = 그 상세 (2026-11-12 사용자 "알림센터 각 항목을 클릭하면 해당 상세"): 예전엔 작은 품번 칩만 눌렸고(일반 품목 창),
@@ -26176,6 +26211,18 @@ DASHBOARD_TEMPLATE = '''<!DOCTYPE html>
       el.style.top = (head ? head.offsetTop + head.offsetHeight : 0) + 'px';
     });
   }
+  // 전체 보기 (2026-12-03 사용자 "UI 보완 전부"): 패널 20여 개를 한꺼번에 받지 않고, 화면에 들어오는(곧 들어올) 패널만 자동으로 엶.
+  // 전엔 전체 보기에서 패널마다 '클릭하면 내용이 표시됩니다'를 눌러야 했음
+  let _pnlIO = null;
+  function _pnlWatch() {
+    if (!window.IntersectionObserver) return;
+    if (!_pnlIO) _pnlIO = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      _pnlIO.unobserve(e.target);
+      if (_dashTab === 'all' && e.target.classList.contains('p-closed')) panelOpen(e.target);
+    }), { rootMargin: '200px 0px' });
+    document.querySelectorAll('.chart-panel.p-closed').forEach(p => { if (p._pnlSel) _pnlIO.observe(p); });
+  }
   // 열기 — 처음 열 때만 로더 실행, 로드 완료 Promise 반환
   function panelOpen(x) {
     const p = _pnl(x); if (!p || !p._pnlSel) return Promise.resolve();
@@ -26209,14 +26256,31 @@ DASHBOARD_TEMPLATE = '''<!DOCTYPE html>
   loadKpi();
 
   // ───── KPI 요약 띠 ─────
+  // 2026-12-03: 서버가 막 켜지면 요약 계산에 1분 넘게 걸려 칸이 '–'로만 남던 것 → 이 브라우저에 기억한 직전 값을 흐리게 먼저 보이고
+  // 부제에 '계산 중…', 새 값이 오면 바꿈. 직전 값이 없으면 '계산 중…'만. 실패하면 '불러오지 못함 · 새로고침하면 다시'.
+  function _kpiCacheGet() { try { return JSON.parse(localStorage.getItem('mhKpiLast') || 'null'); } catch (e) { return null; } }
   async function loadKpi() {
+    const tiles = [...document.querySelectorAll('.kpi-tile')];
+    const cached = _kpiCacheGet();
+    if (cached && cached.d) { renderKpi(cached.d, true); }
+    else tiles.forEach(t => { const s = t.querySelector('.kpi-s'); if (s && !s.textContent) s.textContent = '계산 중…'; });
     try {
       const d = await (await fetch('/api/kpi_summary')).json();
+      renderKpi(d, false);
+      try { localStorage.setItem('mhKpiLast', JSON.stringify({ d: d })); } catch (e) {}
+    } catch (e) {
+      tiles.forEach(t => { const s = t.querySelector('.kpi-s'); if (s) s.textContent = (t.classList.contains('kpi-stale') ? '직전 값 · ' : '') + '불러오지 못함 · 새로고침하면 다시'; });
+    }
+  }
+  function renderKpi(d, stale) {
+    {
       const set = (id, v, sub, lv) => {
         const el = document.getElementById(id); if (!el) return;
         el.querySelector('.kpi-v').textContent = v;
-        el.querySelector('.kpi-s').textContent = sub || '';
-        el.className = 'kpi-tile lv-' + lv;
+        el.querySelector('.kpi-s').textContent = stale ? '계산 중… (직전 값)' : (sub || '');
+        el.className = 'kpi-tile lv-' + lv + (stale ? ' kpi-stale' : '');
+        if (stale) el.title = '서버가 최신 값을 계산하는 중 — 흐린 숫자는 이 브라우저에서 마지막으로 본 값';
+        else if (el.title.startsWith('서버가 최신')) el.title = '';
       };
       const st = d.stock || {}, ro = d.reorder || {}, inc = d.incoming || {}, su = d.supply || {}, pr = d.price || {}, he = d.health || {};
       set('kpi-stock', st.out || 0, '위험 ' + (st.critical || 0) + ' · 자사 ' + (st.jasa_out || 0) + '/외주 ' + (st.os_out || 0), st.out > 0 ? 'bad' : (st.critical > 0 ? 'warn' : 'ok'));
@@ -26230,8 +26294,21 @@ DASHBOARD_TEMPLATE = '''<!DOCTYPE html>
       set('kpi-price', pr.total || 0, '인상 ' + (pr.up || 0) + ' · 인하 ' + ((pr.total || 0) - (pr.up || 0)) + ' (6개월)', pr.up > 0 ? 'warn' : 'info');
       const hv = he.overall === 'ok' ? '정상' : (he.overall === 'warn' ? '확인' : (he.overall === 'error' ? '이상' : '–'));
       set('kpi-health', hv, (he.summary || '') + (d.at ? ' · ' + d.at : ''), he.overall === 'ok' ? 'ok' : (he.overall === 'warn' ? 'warn' : (he.overall ? 'bad' : 'info')));
-    } catch (e) { /* KPI는 부가 정보 — 실패해도 조용히 */ }
+    }
   }
+  // ⟳ 새로고침 묶음 열기·닫기 — 바깥을 누르면 닫힘. 수집이 도는 동안엔 묶음 버튼에 '수집 중' 표시 (안 열어도 보이게)
+  function toggleNavMore(ev) { if (ev) ev.stopPropagation(); document.getElementById('nav-more').classList.toggle('open'); }
+  document.addEventListener('click', e => { const m = document.getElementById('nav-more'); if (m && !m.contains(e.target)) m.classList.remove('open'); });
+  (function () {
+    const ids = ['refresh-label', 'refresh-aramanth-label', 'reload-dfs-label'];
+    const upd = () => {
+      const busy = ids.map(i => document.getElementById(i)).filter(Boolean).find(el => el.textContent.includes('중'));
+      const b = document.querySelector('.nav-more-btn'), l = document.getElementById('nav-more-label'); if (!b || !l) return;
+      b.classList.toggle('busy', !!busy);
+      l.textContent = busy ? '⟳ ' + busy.textContent.trim() + ' ▾' : '⟳ 새로고침 ▾';
+    };
+    ids.forEach(i => { const el = document.getElementById(i); if (el) new MutationObserver(upd).observe(el, { childList: true, characterData: true, subtree: true }); });
+  })();
   // 모바일 ☰ 메뉴 (2026-09-28): 머리글 버튼들을 펼치고 접음. 메뉴 안 항목을 누르면 자동으로 접힘
   function toggleNavMenu(ev) {
     if (ev) ev.stopPropagation();
@@ -26491,6 +26568,7 @@ DASHBOARD_TEMPLATE = '''<!DOCTYPE html>
       if (sel.startsWith('section')) return;
       const p = _pnl(sel); if (p && p.classList.contains('p-closed') && !p.classList.contains('tab-hide')) panelOpen(p);
     });
+    else _pnlWatch();
     pnlHintPos();
     window.dispatchEvent(new Event('resize'));   // 숨어 있던 차트·3D 뷰어가 제 크기를 다시 잼
     // 칸 폭이 바뀐 차트를 새 폭으로 다시 그림 — 바로 한 번(레이아웃은 위에서 이미 계산됨) + 다음 프레임에 한 번 더.
