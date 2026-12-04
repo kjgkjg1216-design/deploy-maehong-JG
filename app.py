@@ -17856,7 +17856,7 @@ DASHBOARD_TEMPLATE = '''<!DOCTYPE html>
     background:rgba(255,255,255,.92); border:1px solid #e2e8f0; border-radius:12px; padding:6px 4px; box-shadow:0 6px 18px rgba(15,23,42,.10); backdrop-filter:blur(4px); }
   .sec-nav a { display:block; font-size:10.5px; font-weight:700; color:#64748b; text-decoration:none; padding:4px 2px; border-radius:7px; text-align:center; line-height:1.2; white-space:nowrap; }
   .sec-nav a:hover { background:#f1f5f9; color:#0f172a; }
-  .sec-nav a.on { background:#4f46e5; color:#fff; }
+  .sec-nav a.on { background:#0e7c76; color:#fff; }
   @media (max-width:1100px) { .sec-nav { display:none; } }
 
   /* ── 업무별 탭 + 즐겨찾기 (2026-11-05) — 고른 탭의 패널만 보이게. 탭 줄은 고정 머리 바로 아래에 붙음(--hdr-h는 JS가 잼) ── */
@@ -17890,8 +17890,8 @@ DASHBOARD_TEMPLATE = '''<!DOCTYPE html>
   .dash-tabs::-webkit-scrollbar { display:none; }
   .dash-tabs button { flex:0 0 auto; display:inline-flex; align-items:center; gap:6px; padding:7px 14px; border:0; border-radius:8px;
     background:transparent; color:#475569; font:inherit; font-size:13px; font-weight:700; cursor:pointer; white-space:nowrap; transition:background .12s, color .12s; }
-  .dash-tabs button:hover { background:#f1f5f9; color:#0f172a; }
-  .dash-tabs button.on { background:#4f46e5; color:#fff; box-shadow:0 2px 8px rgba(79,70,229,.30); }
+  .dash-tabs button:hover { background:#e6f7f5; color:#0b3b3f; }
+  .dash-tabs button.on { background:#0e7c76; color:#fff; box-shadow:0 2px 10px rgba(14,124,118,.32); }   /* 2027 Aqua Splash 진한 톤 */
   .dash-tabs .dt-n { min-width:18px; padding:1px 6px; border-radius:9px; background:#fef3c7; color:#b45309; font-size:10.5px; font-weight:800; text-align:center; }
   .dash-tabs .dt-n:empty { display:none; }
   .dash-tabs button.on .dt-n { background:rgba(255,255,255,.22); color:#fff; }
@@ -18934,9 +18934,9 @@ DASHBOARD_TEMPLATE = '''<!DOCTYPE html>
   header {
     position: sticky; top: 0; z-index: 50;
     background:
-      radial-gradient(135% 200% at 0% 0%, rgba(99,102,241,0.20) 0%, transparent 55%),
-      radial-gradient(120% 180% at 100% 0%, rgba(168,85,247,0.14) 0%, transparent 52%),
-      linear-gradient(118deg, rgba(22,26,46,0.94) 0%, rgba(13,17,30,0.93) 52%, rgba(8,11,20,0.95) 100%);
+      radial-gradient(135% 200% at 0% 0%, rgba(94,201,190,0.26) 0%, transparent 55%),
+      radial-gradient(120% 180% at 100% 0%, rgba(56,120,240,0.18) 0%, transparent 52%),
+      linear-gradient(118deg, rgba(8,44,50,0.95) 0%, rgba(7,34,42,0.94) 52%, rgba(6,24,34,0.96) 100%);   /* 2027 Aqua Splash 계열 (2026-12-04) */
     backdrop-filter: saturate(180%) blur(24px);
     -webkit-backdrop-filter: saturate(180%) blur(24px);
     color: white; padding: 16px 36px;
@@ -18946,19 +18946,19 @@ DASHBOARD_TEMPLATE = '''<!DOCTYPE html>
   }
   header::after {
     content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px;
-    background: linear-gradient(90deg, transparent 0%, rgba(129,140,248,0.55) 28%, rgba(168,85,247,0.45) 72%, transparent 100%);
+    background: linear-gradient(90deg, transparent 0%, rgba(94,201,190,0.65) 28%, rgba(74,132,245,0.5) 72%, transparent 100%);
     pointer-events: none;
   }
   header h1 {
     font-size: 17px; font-weight: 700; letter-spacing: -0.02em;
     display: flex; align-items: center; gap: 12px;
-    background: linear-gradient(135deg,#fff 0%,#c7d2fe 100%);
+    background: linear-gradient(135deg,#fff 0%,#b8efe8 100%);
     -webkit-background-clip: text; background-clip: text; color: transparent;
   }
   header h1::before {
     content:''; width:30px; height:30px; border-radius:9px;
-    background: linear-gradient(135deg,#6366f1 0%,#a855f7 100%);
-    box-shadow: 0 6px 20px rgba(99,102,241,0.5), inset 0 1px 0 rgba(255,255,255,0.3);
+    background: linear-gradient(135deg,#5ec9be 0%,#3a7bf0 100%);
+    box-shadow: 0 6px 20px rgba(94,201,190,0.45), inset 0 1px 0 rgba(255,255,255,0.35);
     flex-shrink: 0;
   }
   header .subtitle {
@@ -18973,7 +18973,7 @@ DASHBOARD_TEMPLATE = '''<!DOCTYPE html>
     text-decoration: none; transition: all 0.15s;
     white-space: nowrap; font-weight: 500;
   }
-  .nav-links a:hover { background: rgba(255,255,255,0.08); color: white; }
+  .nav-links a:hover { background: rgba(94,201,190,0.16); color: white; }
   .nav-refresh-btn {
     display: inline-flex; align-items: center; gap: 5px;
     background: rgba(34,197,94,0.15); color: #86efac;
